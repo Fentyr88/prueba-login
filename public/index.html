@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prueba Login | Registro e Inicio de Sesión</title>
+
+    <!--
+      index.html
+      ------------------------------------------------------------
+      Frontend estático con dos formularios:
+      - Registro
+      - Inicio de sesión
+
+      Se comunica con el backend vía fetch a:
+      - POST /api/register
+      - POST /api/login
+    -->
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <main class="page">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">PL</div>
+          <div>
+            <h1 class="title">Prueba Login</h1>
+            <p class="subtitle">Servicio web de registro e inicio de sesión (Express)</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid">
+        <!-- Tarjeta: Registro -->
+        <article class="card" aria-labelledby="register-title">
+          <h2 id="register-title" class="cardTitle">Registro</h2>
+          <p class="cardHint">Crea un usuario nuevo y guarda la contraseña hasheada.</p>
+
+          <form id="registerForm" class="form" autocomplete="off">
+            <label class="field">
+              <span class="label">Usuario</span>
+              <input
+                id="registerUsername"
+                name="username"
+                class="input"
+                type="text"
+                placeholder="Ej: juan"
+                minlength="3"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span class="label">Contraseña</span>
+              <input
+                id="registerPassword"
+                name="password"
+                class="input"
+                type="password"
+                placeholder="Mínimo 6 caracteres"
+                minlength="6"
+                required
+              />
+            </label>
+
+            <button class="button" type="submit">Registrar</button>
+            <p class="small">Tip: usa usuario en minúsculas (se normaliza automáticamente).</p>
+          </form>
+        </article>
+
+        <!-- Tarjeta: Login -->
+        <article class="card" aria-labelledby="login-title">
+          <h2 id="login-title" class="cardTitle">Inicio de sesión</h2>
+          <p class="cardHint">Valida credenciales y responde con el estado de autenticación.</p>
+
+          <form id="loginForm" class="form" autocomplete="off">
+            <label class="field">
+              <span class="label">Usuario</span>
+              <input
+                id="loginUsername"
+                name="username"
+                class="input"
+                type="text"
+                placeholder="Ej: juan"
+                minlength="3"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span class="label">Contraseña</span>
+              <input
+                id="loginPassword"
+                name="password"
+                class="input"
+                type="password"
+                placeholder="Tu contraseña"
+                minlength="6"
+                required
+              />
+            </label>
+
+            <button class="button buttonAlt" type="submit">Ingresar</button>
+            <p class="small">Si falla, verás “Error en la autenticación”.</p>
+          </form>
+        </article>
+      </section>
+
+      <!-- Salida de mensajes (éxito / error) -->
+      <section class="status" aria-live="polite" aria-atomic="true">
+        <div id="statusBox" class="statusBox" role="status">
+          <p class="statusTitle">Estado</p>
+          <p id="statusMessage" class="statusMessage">Listo para probar.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Hecho para práctica: Node.js + Express + Fetch. <span class="muted">(Persistencia en data/users.json)</span>
+        </p>
+      </footer>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
